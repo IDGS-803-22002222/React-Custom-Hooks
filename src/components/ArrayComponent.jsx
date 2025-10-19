@@ -4,16 +4,16 @@ import useArray from "../hooks/useArray";
 const ArrayComponent = () => {
   const [todos, todoActions] = useArray([]);
   const [inputValue, setInputValue] = useState("");
-  const [sigId, setSigId] = useState(1); // Contador para IDs incrementales
+  const [sigId, setSigId] = useState(1);
 
   const handleAddTodo = () => {
     if (inputValue.trim() !== "") {
       const newTodo = {
-        id: sigId, // Usamos el ID incremental
+        id: sigId,
         title: inputValue,
       };
       todoActions.add(newTodo);
-      setSigId(sigId + 1); // Incrementamos el ID para la próxima tarea
+      setSigId(sigId + 1);
       setInputValue("");
     }
   };
